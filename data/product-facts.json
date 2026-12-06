@@ -45,7 +45,7 @@
     "safetyPrimary": "Estimated Exposure is a personal tracking estimate, not measured blood concentration and not medical advice.",
     "safetyClinician": "Do not use Estimated Exposure to guide dosing. Always check with your clinician before making medical decisions.",
     "lifetimeUnlock": "Lifetime Premium is a one-time unlock tied to your Apple ID. It does not renew.",
-    "proofDownloads": "14,000+",
+    "proofDownloads": "15,000+",
     "proofDownloadsLabel": "downloads",
     "proofRating": "4.8",
     "proofRatingLabel": "US App Store rating",
@@ -56,7 +56,7 @@
   },
   "social_proof_sources": {
     "downloads": {
-      "source": "App owner supplied a total of over 14,000 downloads on 6 October 2026.",
+      "source": "App owner supplied a total of over 15,000 downloads on 9 November 2026.",
       "independently_verified": false
     },
     "rating": {
@@ -85,7 +85,7 @@
     }
   },
   "founding_offer": {
-    "expires_at": "2027-01-01T00:00:00+00:00",
+    "expires_at": "2026-11-09T00:00:00+00:00",
     "active": {
       "banner": "Founding offer: Lifetime Premium free until 31 December 2026. No subscription or renewal.",
       "bannerCta": "Get OneGLP",
@@ -114,7 +114,7 @@
       "keepExplanation": "The founding offer has ended. OneGLP remains available on the App Store.",
       "faqTitle": "Premium offer status",
       "faqKeepQuestion": "Has the founding offer ended?",
-      "faqKeepAnswer": "Yes. The Lifetime Premium founding offer ended after 31 December 2026. If you claimed it by that date, you keep Premium with no subscription or renewal. You can still download OneGLP from the App Store."
+      "faqKeepAnswer": "Yes. The Lifetime Premium founding offer has ended. If you already claimed it, you keep Premium with no subscription or renewal. You can still download OneGLP from the App Store."
     }
   },
   "trust_page_urls": {
