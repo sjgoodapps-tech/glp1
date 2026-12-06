@@ -6,8 +6,8 @@
     "provider_token": null,
     "source": "Pending an App Store Connect generated campaign URL. Do not invent a provider token."
   },
-  "publisher": "Steven Good",
-  "publisher_type": "Person",
+  "publisher": "GOOD FIVE LTD",
+  "publisher_type": "Organization",
   "content_reviewed": "2026-07-16",
   "platform": "iPhone and iPad",
   "category": "Private GLP-1 tracking app",
@@ -31,7 +31,7 @@
   "premium_summary": "Premium adds unlimited photo uploads, extra before-and-after montage styles, broader calendar review, projected Estimated Exposure scenarios, advanced summaries, PDF summaries for your clinician, deeper export and reporting tools, injection-site rotation review, maintenance tools, larger widgets, Apple Watch support and longer-range planning controls.",
   "medical_boundary": "Personal tracking only. OneGLP is not medical advice, not a dosing guide, not a medical device and not a substitute for a qualified clinician.",
   "estimated_exposure_boundary": "Estimated Exposure is a personal tracking estimate, not measured blood concentration and not medical advice. Do not use Estimated Exposure to guide dosing.",
-  "support_email": "sjgoodapps@gmail.com",
+  "support_email": "support@goodfive.co.uk",
   "product_claims": {
     "heroH1": "Private GLP-1 tracker for iPhone",
     "heroSupport": "Log doses, weight, symptoms, appetite, nutrition, photos and reminders in one private iPhone app. Optional Apple Health support can add read-only weight, glucose, body, movement and nutrition context.",

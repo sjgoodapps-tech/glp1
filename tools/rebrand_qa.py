@@ -27,11 +27,12 @@ class Page(HTMLParser):
 
 def main():
     facts = json.loads((ROOT / 'data/product-facts.json').read_text())
-    assert facts['publisher'] == 'Steven Good'
-    assert facts['publisher_type'] == 'Person'
+    assert facts['publisher'] == 'GOOD FIVE LTD'
+    assert facts['publisher_type'] == 'Organization'
+    site_root = facts['site_url'].rstrip('/') + '/'
     organization_id = facts['site_url'].rstrip('/') + '/#organization'
     publisher_id = facts['site_url'].rstrip('/') + '/#publisher'
-    schema_counts = {'Person': 0, 'WebSite': 0, 'SoftwareApplication': 0, 'MobileApplication': 0}
+    schema_counts = {'Organization': 0, 'WebSite': 0, 'SoftwareApplication': 0, 'MobileApplication': 0}
 
     def check_identity(value):
         if isinstance(value, list):
@@ -41,13 +42,15 @@ def main():
             kinds = value.get('@type', [])
             kinds = [kinds] if isinstance(kinds, str) else kinds
             assert value.get('@id') != organization_id
-            assert not ('Organization' in kinds and value.get('name') in {'GLPzy', 'OneGLP', 'Steven Good'})
+            assert not ('Organization' in kinds and value.get('name') in {'GLPzy', 'OneGLP'})
+            assert 'Person' not in kinds, value
             for kind in schema_counts:
                 if kind in kinds and 'name' in value:
-                    expected = facts['publisher'] if kind == 'Person' else facts['app_name']
+                    expected = facts['publisher'] if kind == facts['publisher_type'] else facts['app_name']
                     assert value['name'] == expected, (kind, value['name'], expected)
-                    if kind == 'Person':
+                    if kind == facts['publisher_type']:
                         assert value['@id'] == publisher_id
+                        assert value['url'] == site_root
                         assert 'logo' not in value and 'sameAs' not in value
                     if kind in {'SoftwareApplication', 'MobileApplication'}:
                         assert value['alternateName'] == DATA['previous_name']
@@ -81,11 +84,12 @@ def main():
     check_identity(json.loads(SCHEMA_BLOCK.search(methodology_schema())[2]))
     for key in schema_counts:
         schema_counts[key] = 0
-    fixture = ('<div class="topbar"></div><p>GLPzy is made available by Steven Good.</p>'
-               '<p>Steven Good, trading as GLPzy, provides GLPzy.</p>')
+    publisher = facts['publisher']
+    fixture = (f'<div class="topbar"></div><p>GLPzy is made available by {publisher}.</p>'
+               f'<p>{publisher}, trading as GLPzy, provides GLPzy.</p>')
     corrected = transform(ROOT / 'terms.html', fixture)
-    assert '<p>OneGLP is made available by Steven Good.</p>' in corrected
-    assert '<p>Steven Good provides OneGLP.</p>' in corrected
+    assert f'<p>OneGLP is made available by {publisher}.</p>' in corrected
+    assert f'<p>{publisher} provides OneGLP.</p>' in corrected
     assert transform(ROOT / 'terms.html', corrected) == corrected
     assert set(DATA['notices']) == LOCALE_DIRS
     archive = tarfile.open(fileobj=io.BytesIO(subprocess.check_output(['git', 'archive', DATA['preservation_base']], cwd=ROOT)))
@@ -117,21 +121,23 @@ def main():
             urls = attrs.get('src', '') + ' ' + attrs.get('srcset', '')
             return not any(Path(name).stem in urls for name in LEGACY) and 'oneglp-v5-' not in urls and 'homepage-' not in urls
         assert a.selected(unrelated_image) == b.selected(unrelated_image), f'Unrelated image changed: {entry.name}'
-        legal = r'<p\b[^>]*>(?:(?!</p>).)*Steven Good(?:(?!</p>).)*</p>'
-        expected_legal = [p.replace('GLPzy is made available', 'OneGLP is made available')
-                          .replace('Steven Good, trading as GLPzy,', 'Steven Good')
-                          for p in re.findall(legal, old, re.S)]
-        actual_legal = [p for p in re.findall(legal, text, re.S) if 'Published by Steven Good.' not in p]
-        assert expected_legal == actual_legal, entry.name
+        # The company publishes OneGLP. The founder is named only in press copy.
+        if 'press' not in Path(entry.name).parts:
+            assert 'Steven Good' not in text, entry.name
         assert 'trading as GLPzy' not in text and 'trading as OneGLP' not in text, entry.name
         assert 'GLPzy is made available' not in text, entry.name
         if entry.name in ('terms.html', 'en/terms.html', 'en-gb/terms.html'):
-            assert 'OneGLP is made available by Steven Good' in text, entry.name
+            assert f'OneGLP is made available by {publisher}' in text, entry.name
+            assert f'Postal contact: {publisher}, 64 Osprey Drive, St Albans, AL4 0LU, United Kingdom.' in text, entry.name
+            assert '17541355' in text, entry.name
+        if entry.name in ('privacy.html', 'en/privacy.html', 'en-gb/privacy.html'):
+            assert f'{publisher} is responsible for the processing' in text, entry.name
+            assert '17541355' in text, entry.name
         assert text.count('data-i18n="site.rebrand.notice"') == 1, entry.name
         assert 'OneGLP' in re.search(r'<title>(.*?)</title>', text, re.S)[1], entry.name
         assert 'Published by OneGLP.' not in text and 'Published by GLPzy.' not in text, entry.name
         if 'Published by GLPzy.' in old:
-            assert 'Published by Steven Good.' in text, entry.name
+            assert f'Published by {publisher}.' in text, entry.name
         for script in SCHEMA_BLOCK.finditer(text):
             check_identity(json.loads(script[2]))
         count += 1

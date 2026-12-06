@@ -57,7 +57,8 @@ def correct_schema_identity(value):
             value['@type'] = FACTS['publisher_type']
             value['@id'] = PUBLISHER_ID
             value['name'] = FACTS['publisher']
-            # App artwork and an App Store listing identify the app, not a person.
+            value['url'] = FACTS['site_url'].rstrip('/') + '/'
+            # App artwork and an App Store listing identify the app, not the publisher.
             value.pop('logo', None)
             value.pop('sameAs', None)
         elif set(kinds) & {'WebSite', 'SoftwareApplication', 'MobileApplication'}:
@@ -114,13 +115,15 @@ def transform(path, text):
         # History and original editorial titles are maintained by their builders.
         return text
     locale = rel.parts[0] if rel.parts[0] in DATA['notices'] else 'en'
-    # The owner confirmed an individual publisher, not a GLPzy trading entity.
+    # The owner confirmed the publisher is the company in product facts, not a
+    # GLPzy or OneGLP trading entity.
     protected = []
     def protect(match):
         protected.append(match.group())
         return f'__PRESERVED_BRAND_{len(protected)-1}__'
-    text = text.replace('Steven Good, trading as GLPzy,', 'Steven Good')
-    text = text.replace('Steven Good, trading as OneGLP,', 'Steven Good')
+    publisher = html.escape(FACTS['publisher'])
+    text = text.replace(publisher + ', trading as GLPzy,', publisher)
+    text = text.replace(publisher + ', trading as OneGLP,', publisher)
     text = re.sub(r'<img\b[^>]*>', protect, text)
     text = re.sub(r'<p\b[^>]*class="rebrand-notice"[^>]*>.*?</p>', '', text, flags=re.S)
     text = re.sub(r'<p\b[^>]*data-i18n="site.rebrand.continuity"[^>]*>.*?</p>', '', text, flags=re.S)

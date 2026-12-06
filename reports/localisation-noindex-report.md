@@ -1,6 +1,6 @@
 # Localisation Indexability and Copy Report
 
-Generated: 2026-10-07T20:09:39+00:00
+Generated: 2026-12-06T15:17:45+00:00
 
 Indexable sitemap URLs: 1386
 Translation-based noindex restrictions: none

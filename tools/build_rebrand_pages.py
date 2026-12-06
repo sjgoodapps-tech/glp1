@@ -45,7 +45,7 @@ def render(locale):
     def text(value):
         result = escape(value)
         if locale in {'ar', 'he', 'ur'}:
-            for name in ('OneGLP', 'GLPzy', 'GLP-1', 'Steven Good', 'Apple Health', 'App Store', 'Premium', '6761775005'):
+            for name in ('OneGLP', 'GLPzy', 'GLP-1', FACTS['publisher'], 'Apple Health', 'App Store', 'Premium', '6761775005'):
                 result = result.replace(name, f'<bdi>{name}</bdi>')
         return result
 
@@ -63,7 +63,7 @@ def render(locale):
         for q, a in copy['questions']
     )
     graph = {'@context': 'https://schema.org', '@graph': [
-        {'@type': FACTS['publisher_type'], '@id': SITE + '/#publisher', 'name': FACTS['publisher']},
+        {'@type': FACTS['publisher_type'], '@id': SITE + '/#publisher', 'name': FACTS['publisher'], 'url': SITE + '/'},
         {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': FACTS['app_name'], 'publisher': {'@id': SITE + '/#publisher'}},
         {'@type': 'SoftwareApplication', '@id': SITE + '/#software', 'name': FACTS['app_name'], 'alternateName': BRAND['previous_name'],
          'subjectOf': {'@id': page_url(locale) + '#webpage'},
