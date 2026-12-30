@@ -11,7 +11,7 @@ Prepared on 20 September 2026. The owner has approved publishing the website bef
 - Approved OneGLP icon used for social sharing. Existing PNGs are unchanged; `assets/oneglp/social-icon.png` is a new copy of the supplied 512px icon.
 - Thai and Vietnamese corrections for download labels, history, export and backup copy. Both localisation and SEO QA now reject the known mixed-English fragments.
 - Support and privacy navigation on those pages no longer sends visitors to the homepage.
-- The offer remains free through 31 December 2026. No second expiry system was added. App Store pricing and existing entitlements are outside the website's control.
+- The free Lifetime Premium offer ended on 9 November 2026. The site no longer mentions it: its page, banner, copy, checks and scheduled workflow are removed.
 
 ## Existing App Store URLs
 
@@ -30,7 +30,7 @@ Completed before release preparation:
 - Final 159-view priority-page regression passed, including active/expired offers, open-page expiry, saved banner dismissal, language selection and mobile CTA overlap.
 - Manual settled-screenshot review includes English desktop and mobile, Traditional Chinese at 320px and Urdu at 390px.
 - Fourteen focused source-copy and campaign regression fixtures passed.
-- `sync_site_content.py --check`, `sync_website_copy.py --check`, `rebrand_page_qa.py`, `rebrand_qa.py`, `localisation_qa.py --all`, `validate_offer_expiry.py`, `offer_runtime_qa.cjs` and `offer_pages_build_qa.cjs` passed.
+- `sync_site_content.py --check`, `sync_website_copy.py --check`, `rebrand_page_qa.py`, `rebrand_qa.py`, `localisation_qa.py --all` and the offer checks (since removed) passed.
 - Jekyll 3.9.5 safe-mode build of the compatibility sources passed. `build_app_store_aliases.py --check --built-dir /tmp/oneglp-jekyll-alias-output` confirms all ten case-sensitive output paths and matching HTML.
 - SEO validation: 20/21 checks pass. The only failure is the missing Apple campaign provider token. CTA wiring passes for 142 labelled priority links with `--allow-unconfigured`; no download attribution is claimed.
 - 1,333 canonical sitemap URLs; 1,357 content HTML pages with all translations indexable. The ten generated compatibility destinations are separate redirect pages.
@@ -45,7 +45,6 @@ Live verification results are reported in the release conversation. Local eviden
 - Complete native-language review. Automated checks catch known errors and layout problems; they do not certify all 53 translations. Copy warnings remain reported, never converted into noindex restrictions.
 - App Store name, screenshots and public release remain the owner's separate app release. No App Store metadata is edited by this website release.
 - Search engines decide indexing and ranking. Allowing crawlers and explaining the rename does not guarantee ChatGPT inclusion or model training. Search Console/Bing submission and recrawl monitoring are still owner actions.
-- Browser offer expiry is automatic, including open pages. Scheduled builds and crawler refreshes can lag. Website expiry does not change App Store pricing or entitlements.
 
 ## Repeatable Release Checks
 
@@ -59,9 +58,6 @@ python3 tools/rebrand_qa.py
 python3 tools/website_growth_qa.py
 python3 tools/localisation_qa.py --all
 python3 tools/locale_indexing_qa.py
-python3 tools/validate_offer_expiry.py
-node tools/offer_runtime_qa.cjs
-node tools/offer_pages_build_qa.cjs
 node tools/campaign_runtime_qa.cjs
 python3 tools/seo_validate.py
 python3 tools/cta_campaign_audit.py --check --allow-unconfigured

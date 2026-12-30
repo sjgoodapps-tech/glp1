@@ -5,7 +5,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.QA_BASE || 'http://127.0.0.1:4189/';
 const out = process.env.QA_OUTPUT || '/tmp/glpzy-growth-qa-output';
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/localisation-qa.json')));
-const roots = ['', 'free-lifetime/', 'glp1-weight-dose-symptom-tracker.html', 'mounjaro-tracker-iphone.html', 'wegovy-tracker-iphone.html', 'zepbound-tracker-iphone.html', 'tirzepatide-tracker-iphone.html', 'semaglutide-tracker-iphone.html', 'glp1-progress-photo-tracker.html', 'glp1-side-effect-symptom-tracker.html', 'glp1-weight-tracker.html', 'glp1-dose-reminder-app.html', 'apple-health-glp-tracker.html', 'local-first-private-glp-tracker.html'];
+const roots = ['', 'glp1-weight-dose-symptom-tracker.html', 'mounjaro-tracker-iphone.html', 'wegovy-tracker-iphone.html', 'zepbound-tracker-iphone.html', 'tirzepatide-tracker-iphone.html', 'semaglutide-tracker-iphone.html', 'glp1-progress-photo-tracker.html', 'glp1-side-effect-symptom-tracker.html', 'glp1-weight-tracker.html', 'glp1-dose-reminder-app.html', 'apple-health-glp-tracker.html', 'local-first-private-glp-tracker.html'];
 const pages = [...roots, ...manifest.priority_locales.flatMap(locale => ['index.html', 'data-rights.html', 'medical-safety.html'].map(page => `${locale}/${page}`)), 'bg/index.html', 'pt-br/index.html', 'th/terms.html'];
 fs.mkdirSync(out, {recursive: true});
 
@@ -28,9 +28,9 @@ async function measure(page) {
     return {
       overflow: document.documentElement.scrollWidth - innerWidth,
       robots: [...document.querySelectorAll('meta[name="robots"]')].map(x => x.content),
-      clipped: [...document.querySelectorAll('.founding-offer-banner a,.founding-offer-banner button,.hero-proof,.hero-proof-item,.hero-actions a,.offer-sticky-cta a')].filter(visible).filter(x => {const r=x.getBoundingClientRect();return r.left < -1 || r.right > innerWidth+1 || x.scrollWidth > x.clientWidth+1;}).map(x=>x.innerText),
+      clipped: [...document.querySelectorAll('.hero-proof,.hero-proof-item,.hero-actions a')].filter(visible).filter(x => {const r=x.getBoundingClientRect();return r.left < -1 || r.right > innerWidth+1 || x.scrollWidth > x.clientWidth+1;}).map(x=>x.innerText),
       broken: [...document.images].filter(x => visible(x) && x.getBoundingClientRect().top < innerHeight && x.complete && x.naturalWidth === 0).map(x=>x.src),
-      sticky: [...document.querySelectorAll('.offer-sticky-cta,.mobile-store-cta')].filter(visible).length,
+      sticky: [...document.querySelectorAll('.mobile-store-cta')].filter(visible).length,
       heroImage: document.querySelector('.hero-visual img')?.currentSrc,
     };
   });
@@ -63,21 +63,8 @@ async function measure(page) {
     for (const width of [1280,390,320]) {
       const context = await browser.newContext({viewport:{width,height:900}});
       const page = await context.newPage();
-      await page.clock.install({time:new Date('2026-12-31T23:59:50Z')});
       await page.goto(base, {waitUntil:'networkidle'});
-      await page.clock.fastForward(8100);
-      assert.equal((await measure(page)).sticky,0,'active hero must not be covered');
-      await page.clock.fastForward(3000);
-      assert.equal(await page.locator('.founding-offer-banner').count(),0);
-      await page.reload({waitUntil:'networkidle'});
-      await settled(page);
-      assert.equal((await measure(page)).sticky,0,'expired fresh hero must not be covered');
-      await page.screenshot({path:path.join(out,`expired-homepage-${width}.png`)});
-      await page.goto(base+'free-lifetime/',{waitUntil:'networkidle'});
-      await settled(page);
-      assert((await page.locator('h1').innerText()).includes('has ended'));
-      assert((await measure(page)).heroImage.includes('/responsive/'));
-      await page.screenshot({path:path.join(out,`expired-offer-${width}.png`)});
+      assert.equal((await measure(page)).sticky,0,'hero must not be covered');
       await context.close();
 
       const fresh = await browser.newContext({viewport:{width,height:900}});
@@ -87,11 +74,7 @@ async function measure(page) {
       await tab.locator('[data-language-option="en"]').click();
       await tab.waitForLoadState('networkidle');
       assert.equal(new URL(tab.url()).pathname,'/privacy.html');
-      await tab.goto(base,{waitUntil:'networkidle'});
-      await tab.getByRole('button',{name:'Dismiss founding offer',exact:true}).click();
-      await tab.reload({waitUntil:'networkidle'});
-      assert.equal(await tab.locator('.founding-offer-banner').count(),0);
-      interactions.push({width,activeHero:true,expiredHero:true,expiredOffer:true,englishRoute:true,dismissal:true});
+      interactions.push({width,heroUncovered:true,englishRoute:true});
       await fresh.close();
     }
     const failed = views.filter(v=>v.status!==200 || v.overflow>1 || v.clipped.length || v.broken.length || v.robots.length!==1);

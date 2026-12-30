@@ -312,25 +312,6 @@ def check_index_gate():
     return [('indexability', 'translation indexing policy', issue) for issue in audit()]
 
 
-def check_dynamic_locale_copy():
-    failures = []
-    config = (ROOT / "site-config.js").read_text(encoding="utf-8")
-    cta = (ROOT / "site-cta.js").read_text(encoding="utf-8")
-    storefront_block = re.search(r'var\s+storefronts\s*=\s*\{(.*?)\n\s*\};', config, re.S)
-    storefronts = set(
-        re.findall(r'^\s*"([^\"]+)"\s*:\s*\{', storefront_block.group(1), re.M)
-    ) if storefront_block else set()
-    messages = set(re.findall(r'^\s*"([^\"]+)"\s*:\s*"', cta, re.M))
-    for locale in sorted(storefronts - {"en"} - messages):
-        failures.append(("site-cta.js", "missing translated offer message", locale))
-    for pattern in ["Get OneGLP", "Dismiss", "Get the app"]:
-        if pattern in cta:
-            # English is allowed as the English fallback, but localized pages must
-            # replace these labels with their existing translated App Store label.
-            continue
-    return failures
-
-
 def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": "OneGLP-localisation-qa/1.0"})
     with urllib.request.urlopen(request, timeout=12) as response:
@@ -392,25 +373,13 @@ def scan_live(base_url=LIVE_SITE):
     return failures
 
 
-def check_offer_static_html():
-    failures = []
-    for rel in ("index.html", "free-lifetime/index.html"):
-        path = ROOT / rel
-        if not path.exists():
-            continue
-        text = path.read_text(encoding="utf-8")
-        if "offer-active-only" in text and "offer-expired-only" in text:
-            failures.append((rel, "offer crawler conflict", "active and expired variants both present in static HTML"))
-    return failures
-
-
 def main():
     parser = argparse.ArgumentParser(description="Check OneGLP locale copy and translation indexability.")
     parser.add_argument("--all", action="store_true", help="scan every page even if it accidentally has noindex")
     parser.add_argument("--live", action="store_true", help="scan live locale homepages and priority pages")
     parser.add_argument("--base-url", default=LIVE_SITE, help="HTTP preview or live base for --live")
     args = parser.parse_args()
-    failures = check_robots_meta() + scan_html(include_noindex=args.all) + check_offer_static_html() + check_dynamic_locale_copy()
+    failures = check_robots_meta() + scan_html(include_noindex=args.all)
     live_paths()
     for path in ROOT.rglob('*.html'):
         if '.git' not in path.parts:

@@ -103,6 +103,9 @@ def main():
             assert path.read_bytes() == before, f'Existing asset changed: {entry.name}'
         if not entry.name.endswith('.html'):
             continue
+        if entry.name == 'free-lifetime/index.html':
+            assert not path.exists(), 'The ended offer page is back'
+            continue
         old, text = before.decode(), path.read_text()
         assert transform(path, text) == text, f'Rebrand drift: {entry.name}'
         a, b = Page(old), Page(text)
@@ -112,6 +115,8 @@ def main():
                 old_tags = [dict(attrs, **{'aria-label': 'ดูราคาบน App Store'})
                             if attrs.get('aria-label') == 'See แอป Store pricing' else attrs
                             for attrs in old_tags]
+            # The attribute of the ended offer is gone from the links.
+            old_tags = [{k: v for k, v in attrs.items() if k != 'data-offer-copy'} for attrs in old_tags]
             assert old_tags == new_tags, f'Protected markup changed: {entry.name}'
         def unrelated_image(tag, attrs):
             if tag not in {'img', 'source'}:
@@ -141,7 +146,7 @@ def main():
         for script in SCHEMA_BLOCK.finditer(text):
             check_identity(json.loads(script[2]))
         count += 1
-    for name in ('CNAME', 'robots.txt', 'site-i18n.js', 'site-preflight.js'):
+    for name in ('CNAME', 'robots.txt', 'site-i18n.js'):
         assert (ROOT / name).read_bytes() == archive.extractfile(name).read(), name
     from locale_indexing_qa import audit
     assert not audit(), 'Indexability or language-link regression'

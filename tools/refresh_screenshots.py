@@ -185,27 +185,26 @@ def refreshed_html(rel, text):
     locale = locale_for(rel)
     prefix = '../' * (len(path.parts) - 1)
     home = path.name == 'index.html' and (len(path.parts) == 1 or path.parts[-2] in TRANSLATIONS)
-    offer = rel == 'free-lifetime/index.html'
     doc = Document(text)
     hero = doc.first(lambda n: n.has_class('marketing-hero'))
     edits = []
     if hero:
         visual = doc.first(lambda n: n.has_class('hero-visual') and n.inside(hero))
-        chosen = 'today' if home or offer else page_hero(path.name)
-        markup = hero_visual(chosen, prefix, locale, home or offer)
+        chosen = 'today' if home else page_hero(path.name)
+        markup = hero_visual(chosen, prefix, locale, home)
         if visual:
             start = visual.start
             if not markup and not text[text.rfind('\n', 0, start) + 1:start].strip():
                 start = text.rfind('\n', 0, start) + 1
             edits.append((start, visual.end, markup))
         proof = doc.first(lambda n: n.has_class('hero-proof') and n.inside(hero))
-        if (home or offer) and visual and proof and proof.parent.has_class('hero-copy'):
+        if home and visual and proof and proof.parent.has_class('hero-copy'):
             edits.append((proof.start, proof.end, ''))
             edits.append((visual.end, visual.end, text[proof.start:proof.end]))
         if 'image-refresh-hero' not in hero.attrs.get('class', ''):
             opening = text[hero.start:hero.opening_end].replace('marketing-hero', 'marketing-hero image-refresh-hero' + (' hero-text-only' if not chosen else ''))
             edits.append((hero.start, hero.opening_end, opening))
-        if (home or offer) and 'data-image-copy-layout' not in hero.attrs:
+        if home and 'data-image-copy-layout' not in hero.attrs:
             copy = doc.first(lambda n: n.has_class('hero-copy') and n.inside(hero))
             support = doc.first(lambda n: n.has_class('hero-support') and n.inside(hero))
             if copy and support:
@@ -261,7 +260,7 @@ def refreshed_html(rel, text):
             container = img.ancestor(lambda n: n.tag in {'picture', 'figure'}) or img
         edits.append((container.start, container.end, ''))
     text = apply_edits(text, edits)
-    # The new stylesheet version is scoped separately from the offer scripts.
+    # The new stylesheet version is scoped separately from the scripts.
     text = re.sub(r'styles\.css(?:\?v=[^"\s<>]+)?', 'styles.css?v=' + VERSION, text)
     return text
 

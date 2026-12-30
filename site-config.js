@@ -110,41 +110,6 @@
   };
   // generated:product-claims:end
 
-  // generated:founding-offer-copy:start
-  var foundingOfferCopy = {
-    "active": {
-      "banner": "Founding offer: Lifetime Premium free until 31 December 2026. No subscription or renewal.",
-      "bannerCta": "Get OneGLP",
-      "heroLine": "Lifetime Premium is free until 31 December 2026.",
-      "support": "Claim once and keep Premium. No subscription, no renewal, no account required.",
-      "heroCta": "Get Lifetime Premium free",
-      "sticky": "Lifetime Premium free until 31 Dec",
-      "stickyCta": "Get the app",
-      "landingTitle": "Lifetime Premium is free until 31 December 2026",
-      "landingSupport": "Claim once and keep Premium. No subscription, no renewal, no account required.",
-      "landingProof": "Track doses, weight, symptoms, photos, imports, exports and Apple Health context in one private GLP-1 app.",
-      "landingCtaTitle": "Claim Lifetime Premium free by 31 December 2026",
-      "keepExplanation": "This is a founding offer. Claim Lifetime Premium once by 31 December 2026 and keep Premium. The offer ends at 23:59 UK time that day. There is no subscription and no renewal.",
-      "faqTitle": "Founding offer questions",
-      "faqKeepQuestion": "Do I keep Premium after 31 December?",
-      "faqKeepAnswer": "Yes. If you claim Lifetime Premium by 31 December 2026, you keep Premium. There is no subscription or renewal."
-    },
-    "expired": {
-      "heroLine": "The Lifetime Premium founding offer has ended.",
-      "support": "You can still download OneGLP from the App Store for private GLP-1 tracking.",
-      "heroCta": "View on the App Store",
-      "landingTitle": "The Lifetime Premium founding offer has ended",
-      "landingSupport": "You can still download OneGLP from the App Store for private GLP-1 tracking.",
-      "landingProof": "OneGLP remains available for private dose, weight, symptom, photo, import, export and Apple Health context tracking.",
-      "landingCtaTitle": "Download OneGLP from the App Store",
-      "keepExplanation": "The founding offer has ended. OneGLP remains available on the App Store.",
-      "faqTitle": "Premium offer status",
-      "faqKeepQuestion": "Has the founding offer ended?",
-      "faqKeepAnswer": "Yes. The Lifetime Premium founding offer has ended. If you already claimed it, you keep Premium with no subscription or renewal. You can still download OneGLP from the App Store."
-    }
-  };
-  // generated:founding-offer-copy:end
-
   window.GLPZY_SITE_CONFIG = {
     siteUrl: "https://oneglp.app",
     appStoreUrl: appStoreBaseUrl,
@@ -152,10 +117,7 @@
       siteDefault: campaignUrl("founding_site_default"),
       rebrandPage: campaignUrl("rebrand_explanation"),
       rebrandPageBottom: campaignUrl("rebrand_explanation_bottom"),
-      homepageTopBanner: campaignUrl("founding_home_top_banner"),
       homepageHero: campaignUrl("founding_home_hero"),
-      mobileSticky: campaignUrl("founding_mobile_sticky"),
-      freeLifetime: campaignUrl("founding_free_lifetime"),
       seoMounjaro: campaignUrl("seo_mounjaro_tracker"),
       seoWegovy: campaignUrl("seo_wegovy_tracker"),
       seoZepbound: campaignUrl("seo_zepbound_tracker"),
@@ -172,13 +134,6 @@
     appStoreCountry: storefront.country,
     appStoreCurrency: storefront.currency,
     locale: locale,
-    foundingOffer: {
-      expiresAt: "2026-11-09T00:00:00+00:00",
-      copy: foundingOfferCopy,
-      bannerDismissStorageKey: "glpzy-founding-offer-dismissed-until-v2",
-      bannerDismissSessionKey: "glpzy-founding-offer-dismissed-session-v2",
-      stickyDismissSessionKey: "glpzy-founding-offer-sticky-dismissed-session"
-    },
     productClaims: productClaims,
     testFlightUrl: ""
   };

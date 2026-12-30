@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/screenshot-manifest.json')));
 const locales = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'data/screenshot-copy.json'))).translations);
 const representative = ['ar','de','fr','pt-pt','es-es','it','nl','ja','ko','hi','zh-hans','zh-hant'];
-const english = ['', 'free-lifetime/', ...Object.keys(manifest.page_slots), 'methodology.html', 'medical-safety.html', 'privacy.html', 'support.html'];
+const english = ['', ...Object.keys(manifest.page_slots), 'methodology.html', 'medical-safety.html', 'privacy.html', 'support.html'];
 const pages = [...new Set([...english, ...locales.map(l=>`${l}/index.html`), ...representative.flatMap(l=>[`${l}/wegovy-tracker-iphone.html`,`${l}/medical-safety.html`])])];
 const base = process.env.QA_BASE || 'http://127.0.0.1:4201/';
 const out = process.env.QA_OUTPUT || '/tmp/oneglp-v5-visual-qa';
@@ -23,7 +23,7 @@ async function measure(page) {
   return page.evaluate(()=>{
     const shown=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none';};
     const image=document.querySelector('.hero-screens');
-    const clipped=[...document.querySelectorAll('.hero-actions a,.website-shot figcaption,.hero-shot figcaption,.shot-enlarge,.offer-sticky-cta,.hero-proof')].filter(shown).filter(e=>{const r=e.getBoundingClientRect();return r.left< -1||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+1;}).map(e=>e.textContent.trim());
+    const clipped=[...document.querySelectorAll('.hero-actions a,.website-shot figcaption,.hero-shot figcaption,.shot-enlarge,.hero-proof')].filter(shown).filter(e=>{const r=e.getBoundingClientRect();return r.left< -1||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+1;}).map(e=>e.textContent.trim());
     const heroResources=[...document.querySelectorAll('.hero-visual img')].filter(shown).map(i=>performance.getEntriesByName(i.currentSrc).at(-1)).filter(Boolean);
     return {
       overflow:document.documentElement.scrollWidth-innerWidth,
@@ -80,25 +80,11 @@ async function measure(page) {
   for(const width of [1280,390,320]) {
     const context=await browser.newContext({viewport:{width,height:900}});
     const page=await context.newPage();
-    await page.clock.install({time:new Date('2026-12-31T23:59:50Z')});
     await page.goto(base,{waitUntil:'networkidle'});await settled(page);
-    await page.clock.fastForward(8100);
-    assert.equal(await page.locator('.offer-sticky-cta:visible,.mobile-store-cta:visible').count(),0,'sticky must stay hidden over hero');
-    await page.clock.fastForward(3000);
-    assert.equal(await page.locator('.founding-offer-banner').count(),0,'open-page expiry');
-    assert(!(await page.locator('.hero-copy').innerText()).includes('is free until'),'no stale active hero copy');
-    await page.screenshot({path:path.join(out,`expired-home-${width}.png`)});
-    await page.goto(base+'free-lifetime/',{waitUntil:'networkidle'});await settled(page);
-    assert((await page.locator('[data-offer-copy$="landingTitle"]').innerText()).includes('has ended'));
-    assert.equal((await measure(page)).broken.length,0);
-    await page.screenshot({path:path.join(out,`expired-offer-${width}.png`)});
+    assert.equal(await page.locator('.mobile-store-cta:visible').count(),0,'sticky must stay hidden over hero');
     await context.close();
     const fresh=await browser.newContext({viewport:{width,height:900}});
     const tab=await fresh.newPage();
-    await tab.goto(base,{waitUntil:'networkidle'});
-    await tab.getByRole('button',{name:'Dismiss founding offer',exact:true}).click();
-    await tab.reload({waitUntil:'networkidle'});
-    assert.equal(await tab.locator('.founding-offer-banner').count(),0);
     await tab.goto(base+'pt-pt/index.html',{waitUntil:'networkidle'});
     await tab.locator('[data-language-toggle]').click();
     await tab.locator('[data-language-option="en"]').click();
@@ -109,7 +95,7 @@ async function measure(page) {
     await tab.locator('img').evaluate(i=>i.decode());
     assert.equal(await tab.locator('img').evaluate(i=>i.naturalWidth),1320);
     await tab.goBack({waitUntil:'networkidle'});
-    interactions.push({width,openPageExpiry:true,expiredOffer:true,bannerDismissal:true,languageSwitch:true,enlargeImage:true,heroStickySuppressed:true});
+    interactions.push({width,languageSwitch:true,enlargeImage:true,heroStickySuppressed:true});
     await fresh.close();
   }
   const failed=results.filter(r=>r.status!==200||r.overflow>1||r.clipped.length||r.broken.length||r.robots.length!==1||r.robots[0].replaceAll(' ','')!=='index,follow'||r.hiddenGraphRequested);

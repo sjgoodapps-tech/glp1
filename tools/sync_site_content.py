@@ -3,7 +3,6 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timezone
 from html import escape, unescape
 from pathlib import Path
 
@@ -13,22 +12,13 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 ROOT = Path(__file__).resolve().parents[1]
 FACTS_PATH = ROOT / "data" / "product-facts.json"
 CONFIG_PATH = ROOT / "site-config.js"
-PREFLIGHT_PATH = ROOT / "site-preflight.js"
 REVIEWS_PATH = ROOT / "data" / "app-store-reviews.json"
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Sync crawler-visible product and offer copy.")
+    parser = argparse.ArgumentParser(description="Sync crawler-visible product copy.")
     parser.add_argument("--check", action="store_true", help="Report drift without writing files.")
-    parser.add_argument("--at", help="Use an ISO date/time instead of the current time.")
     return parser.parse_args()
-
-
-def parsed_time(value):
-    if not value:
-        return datetime.now(timezone.utc)
-    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
 def generated_block(text, name, declaration):
@@ -53,7 +43,7 @@ def normalize_text(value):
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", value))).strip()
 
 
-def replace_data_copy(text, attribute, values, state=None):
+def replace_data_copy(text, attribute, values):
     pattern = re.compile(
         rf'(?P<open><(?P<tag>[a-z][a-z0-9]*)\b[^>]*\b{re.escape(attribute)}="(?P<key>[^"]+)"[^>]*>)'
         rf'(?P<body>.*?)</(?P=tag)>',
@@ -62,14 +52,8 @@ def replace_data_copy(text, attribute, values, state=None):
 
     def repl(match):
         key = match.group("key")
-        lookup_key = key
-        if state and "." in key:
-            suffix = key.split(".", 1)[1]
-            if suffix in values.get(state, {}):
-                lookup_key = f"{state}.{suffix}"
-
         value = values
-        for part in lookup_key.split("."):
+        for part in key.split("."):
             if not isinstance(value, dict) or part not in value:
                 return match.group(0)
             value = value[part]
@@ -77,8 +61,6 @@ def replace_data_copy(text, attribute, values, state=None):
             return match.group(0)
 
         opening = match.group("open")
-        if lookup_key != key:
-            opening = opening.replace(f'{attribute}="{key}"', f'{attribute}="{lookup_key}"')
 
         # Keep deliberate inline links when their visible wording already matches.
         if "<" in match.group("body") and normalize_text(match.group("body")) == value:
@@ -90,28 +72,9 @@ def replace_data_copy(text, attribute, values, state=None):
     return pattern.sub(repl, text)
 
 
-def remove_inactive_offer_variants(text):
-    text = re.sub(
-        r'\s*<(?P<tag>[a-z][a-z0-9]*)\b[^>]*\bclass="[^"]*\boffer-expired-only\b[^"]*"[^>]*>.*?</(?P=tag)>',
-        "",
-        text,
-        flags=re.S | re.I,
-    )
-
-    def clean_class(match):
-        classes = [item for item in match.group(1).split() if item != "offer-active-only"]
-        return f'class="{" ".join(classes)}"' if classes else ""
-
-    text = re.sub(r'class="([^"]*\boffer-active-only\b[^"]*)"', clean_class, text, flags=re.I)
-    return re.sub(r'\s+class=""', "", text)
-
-
-def desired_files(now):
+def desired_files():
     facts = json.loads(FACTS_PATH.read_text(encoding="utf-8"))
     product_claims = facts["product_claims"]
-    offer = facts["founding_offer"]
-    expires_at = parsed_time(offer["expires_at"])
-    state = "active" if now.astimezone(timezone.utc) < expires_at.astimezone(timezone.utc) else "expired"
 
     desired = {}
     reviews = json.loads(REVIEWS_PATH.read_text(encoding="utf-8"))
@@ -123,17 +86,6 @@ def desired_files(now):
         raise ValueError("App Store provider token must come from an Apple campaign URL and contain digits only")
     config = generated_block(config, "app-store-campaign", js_declaration("appStoreCampaign", campaign))
     campaign_tokens = dict(re.findall(r'^\s*([A-Za-z][A-Za-z0-9]*): campaignUrl\("([^"]+)"\)', config, re.M))
-    config = generated_block(
-        config,
-        "founding-offer-copy",
-        js_declaration("foundingOfferCopy", {"active": offer["active"], "expired": offer["expired"]}),
-    )
-    config = re.sub(
-        r'(?P<prefix>expiresAt:\s*)"[^"]*"',
-        rf'\g<prefix>"{offer["expires_at"]}"',
-        config,
-        count=1,
-    )
     config, site_url_count = re.subn(
         r'(?P<prefix>\bsiteUrl:\s*)"[^"]*"',
         lambda match: match.group("prefix") + json.dumps(facts["site_url"].rstrip("/")),
@@ -144,16 +96,6 @@ def desired_files(now):
         raise RuntimeError("Expected one siteUrl in site-config.js")
     desired[CONFIG_PATH] = config
 
-    preflight = PREFLIGHT_PATH.read_text(encoding="utf-8")
-    preflight = re.sub(
-        r'(?P<prefix>var expiresAt = )"[^"]*"',
-        rf'\g<prefix>"{offer["expires_at"]}"',
-        preflight,
-        count=1,
-    )
-    desired[PREFLIGHT_PATH] = preflight
-
-    offer_copy = {"active": offer["active"], "expired": offer["expired"]}
     for path in sorted(ROOT.rglob("*.html")):
         if ".git" in path.parts:
             continue
@@ -183,31 +125,27 @@ def desired_files(now):
             value = urlunsplit(url._replace(query=urlencode(query)))
             return anchor[:href.start(1)] + escape(value, quote=True) + anchor[href.end(1):]
         updated = re.sub(r'<a\b(?=[^>]*\bdata-app-store-link\b)[^>]*>', update_campaign, updated)
-        if "data-offer-copy" in updated or "offer-expired-only" in updated or "offer-active-only" in updated:
-            updated = remove_inactive_offer_variants(updated)
-            updated = replace_data_copy(updated, "data-offer-copy", offer_copy, state=state)
         if updated != html:
             desired[path] = updated
-    return state, desired
+    return desired
 
 
 def main():
     args = parse_args()
-    now = parsed_time(args.at)
-    state, desired = desired_files(now)
+    desired = desired_files()
     changed = [path for path, value in desired.items() if path.read_text(encoding="utf-8") != value]
     if args.check:
         if changed:
-            print(f"content drift ({state} offer):")
+            print("content drift:")
             for path in changed:
                 print(path.relative_to(ROOT))
             return 1
-        print(f"content sync check passed ({state} offer)")
+        print("content sync check passed")
         return 0
 
     for path in changed:
         path.write_text(desired[path], encoding="utf-8")
-    print(f"synced {len(changed)} files ({state} offer)")
+    print(f"synced {len(changed)} files")
     return 0
 
 

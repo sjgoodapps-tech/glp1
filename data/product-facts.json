@@ -84,39 +84,6 @@
       "checked_on": "2026-10-06"
     }
   },
-  "founding_offer": {
-    "expires_at": "2026-11-09T00:00:00+00:00",
-    "active": {
-      "banner": "Founding offer: Lifetime Premium free until 31 December 2026. No subscription or renewal.",
-      "bannerCta": "Get OneGLP",
-      "heroLine": "Lifetime Premium is free until 31 December 2026.",
-      "support": "Claim once and keep Premium. No subscription, no renewal, no account required.",
-      "heroCta": "Get Lifetime Premium free",
-      "sticky": "Lifetime Premium free until 31 Dec",
-      "stickyCta": "Get the app",
-      "landingTitle": "Lifetime Premium is free until 31 December 2026",
-      "landingSupport": "Claim once and keep Premium. No subscription, no renewal, no account required.",
-      "landingProof": "Track doses, weight, symptoms, photos, imports, exports and Apple Health context in one private GLP-1 app.",
-      "landingCtaTitle": "Claim Lifetime Premium free by 31 December 2026",
-      "keepExplanation": "This is a founding offer. Claim Lifetime Premium once by 31 December 2026 and keep Premium. The offer ends at 23:59 UK time that day. There is no subscription and no renewal.",
-      "faqTitle": "Founding offer questions",
-      "faqKeepQuestion": "Do I keep Premium after 31 December?",
-      "faqKeepAnswer": "Yes. If you claim Lifetime Premium by 31 December 2026, you keep Premium. There is no subscription or renewal."
-    },
-    "expired": {
-      "heroLine": "The Lifetime Premium founding offer has ended.",
-      "support": "You can still download OneGLP from the App Store for private GLP-1 tracking.",
-      "heroCta": "View on the App Store",
-      "landingTitle": "The Lifetime Premium founding offer has ended",
-      "landingSupport": "You can still download OneGLP from the App Store for private GLP-1 tracking.",
-      "landingProof": "OneGLP remains available for private dose, weight, symptom, photo, import, export and Apple Health context tracking.",
-      "landingCtaTitle": "Download OneGLP from the App Store",
-      "keepExplanation": "The founding offer has ended. OneGLP remains available on the App Store.",
-      "faqTitle": "Premium offer status",
-      "faqKeepQuestion": "Has the founding offer ended?",
-      "faqKeepAnswer": "Yes. The Lifetime Premium founding offer has ended. If you already claimed it, you keep Premium with no subscription or renewal. You can still download OneGLP from the App Store."
-    }
-  },
   "trust_page_urls": {
     "privacy": "privacy.html",
     "support": "support.html",

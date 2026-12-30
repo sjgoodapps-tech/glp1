@@ -15,7 +15,6 @@ REVIEWED_LOCALES = {item.lower() for item in LOCALE_POLICY["native_reviewed_loca
 
 PRIORITY_PATHS = {
     "index.html",
-    "free-lifetime/index.html",
     "glp1-weight-dose-symptom-tracker.html",
     "mounjaro-tracker-iphone.html",
     "wegovy-tracker-iphone.html",

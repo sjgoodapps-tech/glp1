@@ -11,7 +11,7 @@ fs.mkdirSync(out, {recursive:true});
     for (const width of [390,320]) {
       const context = await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
       const page = await context.newPage();
-      for (const rel of ['', 'free-lifetime/', 'ar/', 'zh-hans/', 'zh-hant/', 'ja/', 'hi/', 'pt-pt/', 'support.html']) {
+      for (const rel of ['', 'ar/', 'zh-hans/', 'zh-hant/', 'ja/', 'hi/', 'pt-pt/', 'support.html']) {
         await page.goto(base+rel, {waitUntil:'networkidle'});
         await page.evaluate(() => document.fonts.ready);
         const result = await page.evaluate(() => {

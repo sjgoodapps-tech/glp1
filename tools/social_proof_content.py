@@ -1,4 +1,4 @@
-"""Static social proof for every locale homepage and the English offer page."""
+"""Static social proof for every locale homepage."""
 import json
 import re
 from datetime import date
@@ -27,7 +27,7 @@ def validate_copy():
 
 def homepage_locale(relative):
     path = Path(relative)
-    if path.as_posix() in {'index.html', 'free-lifetime/index.html'}:
+    if path.as_posix() in {'index.html'}:
         return 'en'
     if len(path.parts) == 2 and path.name == 'index.html' and path.parts[0] in LOCALE_DIRS:
         return path.parts[0]

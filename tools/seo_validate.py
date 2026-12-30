@@ -82,7 +82,6 @@ PHOTO_ALLOWANCE_SOURCES = {
     "index.html": PHOTO_ALLOWANCE,
     "en/index.html": PHOTO_ALLOWANCE,
     "en-gb/index.html": PHOTO_ALLOWANCE,
-    "free-lifetime/index.html": PHOTO_ALLOWANCE,
     "glp1-progress-photo-tracker.html": PHOTO_ALLOWANCE,
     "site-config.js": PHOTO_ALLOWANCE,
     "data/product-facts.json": PHOTO_ALLOWANCE,
@@ -316,9 +315,7 @@ def check_priority_pages(results):
         config_version = ('20261006-social-proof-r2' if 'data-claim-copy="proofDownloads"' in html
                           else '20260920-oneglp-conversion')
         if f'site-config.js?v={config_version}' not in html:
-            failures.append(f"{rel}: missing current offer configuration cache key")
-        if 'site-preflight.js?v=20260920-oneglp-conversion' not in html:
-            failures.append(f"{rel}: missing offer layout preflight")
+            failures.append(f"{rel}: missing current configuration cache key")
         if 'site-cta.js?v=20260920-oneglp-conversion' not in html:
             failures.append(f"{rel}: missing current CTA cache key")
         if not re.search(r"<title>[^<]+</title>", html, re.I):
@@ -419,13 +416,7 @@ def check_content_sync(results):
     command = [sys.executable, str(ROOT / "tools" / "sync_site_content.py"), "--check"]
     process = subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     detail = process.stdout.strip().replace("\n", "; ")
-    report(results, "crawler-visible product and offer copy matches source data", process.returncode == 0, detail)
-    offer_classes = []
-    for path in html_files():
-        html = path.read_text(encoding="utf-8")
-        if "offer-active-only" in html or "offer-expired-only" in html:
-            offer_classes.append(path.relative_to(ROOT).as_posix())
-    report(results, "HTML contains one offer state rather than active and expired variants", not offer_classes, "; ".join(offer_classes[:20]))
+    report(results, "crawler-visible product copy matches source data", process.returncode == 0, detail)
 
 
 def check_bad_strings(results):
@@ -531,24 +522,8 @@ def check_locale_indexing(results):
     )
 
 
-def check_offer_preflight(results):
-    config = (ROOT / "site-config.js").read_text(encoding="utf-8")
-    preflight = (ROOT / "site-preflight.js").read_text(encoding="utf-8")
-    config_expiry = re.search(r'\bexpiresAt:\s*"([^"]+)"', config)
-    preflight_expiry = re.search(r'\bvar expiresAt = "([^"]+)"', preflight)
-    config_key = re.search(r'\bbannerDismissStorageKey:\s*"([^"]+)"', config)
-    preflight_key = re.search(r'\bvar dismissalKey = "([^"]+)"', preflight)
-    failures = []
-    if not config_expiry or not preflight_expiry or config_expiry.group(1) != preflight_expiry.group(1):
-        failures.append("expiry timestamp differs between preflight and runtime")
-    if not config_key or not preflight_key or config_key.group(1) != preflight_key.group(1):
-        failures.append("dismissal key differs between preflight and runtime")
-    report(results, "offer preflight matches runtime state", not failures, "; ".join(failures))
-
-
 def check_release_contracts(results):
     checks = [
-        ("offer expiry contract passes before and after the deadline", [sys.executable, str(ROOT / "tools" / "validate_offer_expiry.py")]),
         ("App Store CTA campaigns resolve without third-party analytics", [sys.executable, str(ROOT / "tools" / "cta_campaign_audit.py"), "--check"]),
     ]
     for label, command in checks:
@@ -571,7 +546,6 @@ def main():
     check_internal_links(results)
     check_en_duplicates(results)
     check_locale_indexing(results)
-    check_offer_preflight(results)
     check_release_contracts(results)
     width = max(len(name) for name, _, _ in results)
     failed = False

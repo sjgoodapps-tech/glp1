@@ -17,10 +17,7 @@ INVENTORY = ROOT / "reports" / "app-store-cta-inventory.csv"
 DESIGN = ROOT / "reports" / "app-store-cta-measurement.md"
 
 HOMEPAGE_CAMPAIGNS = {
-    "homepageTopBanner": "founding_home_top_banner",
     "homepageHero": "founding_home_hero",
-    "mobileSticky": "founding_mobile_sticky",
-    "freeLifetime": "founding_free_lifetime",
     "rebrandPage": "rebrand_explanation",
     "rebrandPageBottom": "rebrand_explanation_bottom",
 }

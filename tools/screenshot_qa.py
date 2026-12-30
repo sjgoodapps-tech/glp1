@@ -82,7 +82,7 @@ def audit():
         hero = doc.first(lambda n: n.has_class('marketing-hero'))
         if hero:
             home = path.name == 'index.html' and (path.parent == ROOT or path.parent.name in TRANSLATIONS)
-            composite = home or rel == 'free-lifetime/index.html'
+            composite = home
             expected = ['today', 'before-after', 'weight'] if composite else [page_hero(path.name)] if page_hero(path.name) else []
             actual = [n.attrs['data-image-slot'] for n in doc.nodes if n.inside(hero) and 'data-image-slot' in n.attrs]
             if actual != expected:

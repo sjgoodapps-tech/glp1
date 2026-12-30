@@ -83,17 +83,17 @@ class WebsiteGrowthQA(unittest.TestCase):
             self.assertIn(f'{locale}/medical-safety.html', paths)
 
     def test_english_link_preserves_page(self):
-        for rel, target in [('ar/privacy.html', '../privacy.html'), ('index.html', './'), ('free-lifetime/index.html', './')]:
+        for rel, target in [('ar/privacy.html', '../privacy.html'), ('index.html', './')]:
             result = corrected_html(rel, '<a href="../en/index.html" data-language-option="en">English</a>')
             self.assertIn(f'href="{target}"', result)
 
-    def test_provider_reaches_static_home_offer_and_locale_links(self):
+    def test_provider_reaches_static_home_and_locale_links(self):
         facts = json.loads(sync.FACTS_PATH.read_text())
         facts['app_store_campaign']['provider_token'] = '123456'
         with patch.object(sync, 'FACTS_PATH') as source:
             source.read_text.return_value = json.dumps(facts)
-            _, desired = sync.desired_files(sync.parsed_time('2026-09-08T12:00:00Z'))
-        for rel in ('index.html', 'free-lifetime/index.html', 'ar/index.html', 'mounjaro-tracker-iphone.html', 'glpzy-is-now-oneglp/index.html', 'ar/glpzy-is-now-oneglp/index.html'):
+            desired = sync.desired_files()
+        for rel in ('index.html', 'ar/index.html', 'mounjaro-tracker-iphone.html', 'glpzy-is-now-oneglp/index.html', 'ar/glpzy-is-now-oneglp/index.html'):
             text = desired[sync.ROOT / rel]
             tags = re.findall(r'<a\b(?=[^>]*\bdata-app-store-link\b)[^>]*>', text)
             self.assertTrue(tags, rel)
@@ -109,7 +109,7 @@ class WebsiteGrowthQA(unittest.TestCase):
         with patch.object(sync, 'FACTS_PATH') as source:
             source.read_text.return_value = json.dumps(facts)
             with self.assertRaises(ValueError):
-                sync.desired_files(sync.parsed_time('2026-09-08T12:00:00Z'))
+                sync.desired_files()
 
 
 if __name__ == '__main__':

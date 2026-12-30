@@ -60,7 +60,7 @@ def main():
     source = json.loads((ROOT / 'data/app-store-reviews.json').read_text())['reviews']
     copy = json.loads((ROOT / 'data/website-social-proof-copy.json').read_text())
     assert set(copy['translations']) == LOCALE_DIRS
-    paths = [Path('index.html'), Path('free-lifetime/index.html')]
+    paths = [Path('index.html')]
     paths += [Path(locale) / 'index.html' for locale in sorted(LOCALE_DIRS)]
     for relative in paths:
         text = (ROOT / relative).read_text()
