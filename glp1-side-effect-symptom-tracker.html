@@ -16,7 +16,6 @@
   <meta name="twitter:title" content="GLP-1 side effect and symptom tracker app | OneGLP">
   <meta name="twitter:description" content="Track GLP-1 symptoms, side-effect notes, doses, weight, appetite, nutrition and progress photos privately on iPhone and Android with OneGLP.">
   <meta name="twitter:image" content="https://oneglp.app/assets/oneglp/social-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20260920-screens-v5-header-20261002">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/oneglp/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/oneglp/apple-touch-icon.png">
   <script type="application/ld+json" data-seo-schema="true">
@@ -166,64 +165,41 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="store-links.css?v=20261231c">
+  <link rel="preload" href="assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=20261231d">
+  <script defer src="line.js?v=20261231d"></script>
 </head>
 <body>
-  <header class="site-header marketing-header">
-    <div class="shell">
-      <div class="topbar">
-        <a class="brand brand-link" href="./" aria-label="OneGLP home">
-          <div class="brand-lockup">
-            <div class="brand-mark brand-mark-pill">M</div>
-            <div>
-              <div class="brand-name">OneGLP</div>
-              <div class="brand-sub">GLP-1 tracking for iPhone and Android</div>
-            </div>
-          </div>
-        </a>
-        <nav class="topnav" aria-label="Primary">
-          <a href="./">Home</a>
-          <a href="glp1-weight-dose-symptom-tracker.html">GLP-1 tracker</a>
-          <a href="apple-health-glp-tracker.html">Apple Health</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="medical-safety.html">Medical safety</a>
-        </nav>
-        <div class="store-links store-links-header" data-store-links="header"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=site_header" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-white.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge play-white" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div>
-      </div><p class="rebrand-notice"><a href="glpzy-is-now-oneglp/" data-rebrand-link><bdi>GLPzy</bdi> is now <bdi>OneGLP</bdi>.</a></p>
-      <section class="hero marketing-hero image-refresh-hero">
-        <div class="hero-grid marketing-hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow">GLP-1 symptom tracker</div>
-            <h1>GLP-1 side effect and symptom tracker</h1>
-            <p>Log symptoms, appetite, nutrition, doses, weight, notes and progress photos in one iPhone and Android app. OneGLP is for personal tracking only, not medical advice.</p>
-            <p>Download OneGLP from the App Store or Google Play for private GLP-1 tracking.</p>
-            <div class="site-cta-actions" data-site-cta>
-              <div class="store-links store-links-page" data-store-links="page"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=seo_side_effect_tracker" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge play-black" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div>
-              <a class="button button-secondary hero-secondary-cta" href="medical-safety.html">Read safety notes</a>
-            </div>
-          </div>
-          <div class="hero-visual" data-image-refresh="v5"><figure class="hero-single-shot"><picture class="responsive-picture seo-hero-picture" data-image-slot="log"><source type="image/avif" srcset="assets/responsive/seo-oneglp-v5-log-360.avif 360w, assets/responsive/seo-oneglp-v5-log-720.avif 720w, assets/responsive/seo-oneglp-v5-log-1080.avif 1080w, assets/responsive/seo-oneglp-v5-log-1320.avif 1320w" sizes="(max-width: 720px) min(78vw, 280px), 280px">
-<source type="image/webp" srcset="assets/responsive/seo-oneglp-v5-log-360.webp 360w, assets/responsive/seo-oneglp-v5-log-720.webp 720w, assets/responsive/seo-oneglp-v5-log-1080.webp 1080w, assets/responsive/seo-oneglp-v5-log-1320.webp 1320w" sizes="(max-width: 720px) min(78vw, 280px), 280px"><img src="assets/responsive/seo-oneglp-v5-log-720.webp" width="1320" height="2868" loading="eager" decoding="async" fetchpriority="high" alt="OneGLP: Choose what to record: a dose, weight, symptoms, nutrition, a photo or measurements."></picture><figcaption>Choose what to record: a dose, weight, symptoms, nutrition, a photo or measurements.</figcaption></figure></div>
-        </div>
-      </section>
-    </div>
-  </header>
-  <main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="logo" href="./" aria-label="OneGLP home"><img src="assets/oneglp/oneglp-logo-light.svg" width="1330" height="366" alt="OneGLP"></a>
+  <nav aria-label="Primary"><a href="./#features">Features</a><a href="./#medicine-pages">Medicines</a><a href="./#premium">iPhone and Android</a><a href="./#faq">Questions</a><a href="privacy.html">Privacy</a></nav>
+  <div class="store-links store-links-header" data-store-links="header"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=site_header" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div>
+</header>
+<main id="main">
+<section class="hero hero-inner">
+<div class="hero-copy">
+<h1>GLP-1 side effect and symptom tracker</h1>
+<p>Log symptoms, appetite, nutrition, doses, weight, notes and progress photos in one iPhone and Android app. OneGLP is for personal tracking only, not medical advice.</p>
+<div class="store-links store-links-page" data-store-links="page"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=seo_side_effect_tracker" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div>
+<a class="hero-secondary-cta" href="medical-safety.html">Read safety notes</a>
+</div>
+<figure class="hero-phone phone"><picture><source type="image/avif" srcset="assets/responsive/seo-oneglp-v5-log-360.avif 360w, assets/responsive/seo-oneglp-v5-log-720.avif 720w, assets/responsive/seo-oneglp-v5-log-1080.avif 1080w" sizes="350px"><img src="assets/responsive/seo-oneglp-v5-log-720.webp" srcset="assets/responsive/seo-oneglp-v5-log-360.webp 360w, assets/responsive/seo-oneglp-v5-log-720.webp 720w, assets/responsive/seo-oneglp-v5-log-1080.webp 1080w" sizes="350px" width="1320" height="2868" fetchpriority=high decoding="async" alt="OneGLP: Choose what to record: a dose, weight, symptoms, nutrition, a photo or measurements."></picture></figure>
+<div class="ridge" data-ridge data-top="0.7" data-low="0.9"><canvas aria-hidden="true"></canvas></div>
+</section>
+
     <section class="page-wrap marketing-wrap compact-top">
       <div class="shell">
         <div class="landing-grid">
           <article class="feature-card">
-            <div class="feature-label">Symptom log</div>
             <h3>Keep symptom and side-effect notes beside dose history</h3>
             <p>Record how you felt, when it happened and what else was going on in your routine without turning notes into medical advice.</p>
           </article>
           <article class="feature-card">
-            <div class="feature-label">Review context</div>
             <h3>Review symptoms with weight, appetite and nutrition</h3>
             <p>Charts, history, nutrition context and photo review help you keep a clearer personal record for later review.</p>
           </article>
           <article class="feature-card">
-            <div class="feature-label">Privacy</div>
             <h3>No mandatory account for core tracking</h3>
             <p>OneGLP is built around private tracking on your phone, optional read-only Apple Health or Health Connect context and user-directed exports.</p>
           </article>
@@ -234,12 +210,10 @@
     <section class="section-strip seo-answer-strip" data-seo-module>
       <div class="shell narrow-shell">
         <div class="section-head section-head-center">
-          <div class="kicker">Direct answer</div>
-          <h2>GLP-1 side effect and symptom tracker</h2>
+          <h2>In short</h2>
         </div>
         <div class="card seo-answer-card" data-seo-answer>
           <p>OneGLP lets you record GLP-1 symptoms and side-effect notes beside doses, weight, appetite, nutrition and photos. It gives you a private record for review. It does not diagnose symptoms, explain side effects or provide medical advice.</p>
-          <div class="site-cta-actions"><div class="store-links store-links-page" data-store-links="page"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=seo_side_effect_tracker" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge play-black" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div></div>
         </div>
         <div class="seo-copy">
           <p>Symptom tracking works best when it is plain and consistent.</p>
@@ -282,7 +256,6 @@
               <tr><th scope="row">Apple Health scope</th><td>Apple Health support is optional and read-only. With permission, OneGLP can read weight, height, glucose, body composition, movement, workouts and nutrition context. OneGLP does not write data back to Apple Health.</td></tr>
               <tr><th scope="row">Export formats</th><td>CSV and JSON for core records. Premium adds deeper summaries and PDF summaries for your clinician.</td></tr>
               <tr><th scope="row">Medical boundary</th><td>Personal tracking only. OneGLP is not medical advice, not a dosing guide, not a medical device and not a substitute for a qualified clinician.</td></tr>
-              <tr><th scope="row">App Store link</th><td><div class="store-links store-links-page" data-store-links="page"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=founding_site_default" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge play-black" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div></td></tr>
             </tbody>
           </table>
         <div class="seo-copy seo-evidence" data-seo-evidence>
@@ -301,7 +274,6 @@
 <source type="image/webp" srcset="assets/responsive/seo-oneglp-v5-clinician-summary-360.webp 360w, assets/responsive/seo-oneglp-v5-clinician-summary-720.webp 720w, assets/responsive/seo-oneglp-v5-clinician-summary-1080.webp 1080w, assets/responsive/seo-oneglp-v5-clinician-summary-1320.webp 1320w" sizes="(max-width: 720px) min(78vw, 280px), 270px"><img src="assets/responsive/seo-oneglp-v5-clinician-summary-720.webp" width="1320" height="2868" loading="lazy" decoding="async" alt="OneGLP: Review a PDF summary of doses, weight, symptoms and body measurements."></picture><figcaption>Review a PDF summary of doses, weight, symptoms and body measurements.</figcaption><a class="shot-enlarge" href="assets/responsive/seo-oneglp-v5-clinician-summary-1320.webp" aria-label="Enlarge image: Review a PDF summary of doses, weight, symptoms and body measurements.">Enlarge image</a></figure>
         </div>
         <div class="section-head section-head-center">
-          <div class="kicker">FAQ</div>
           <h2>Common questions</h2>
         </div>
         <div class="faq-mini" data-seo-faq>
@@ -330,27 +302,19 @@
           <a href="medical-safety.html">Medical safety</a>
           <a href="methodology.html">Methodology</a>
         </div>
-        <div class="site-cta-actions seo-bottom-cta"><div class="store-links store-links-page" data-store-links="page"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=seo_side_effect_tracker" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge play-black" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div></div>
+        <div class="site-cta-actions seo-bottom-cta"><div class="store-links store-links-page" data-store-links="page"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=seo_side_effect_tracker" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div></div>
       </div>
     </section>
-  </main>
-  <footer class="footer marketing-footer">
-    <div class="shell">
-      <div class="card footer-card">
-        <div class="footer-grid">
-          <div>
-            <div class="footer-brand">OneGLP</div>
-            <p class="small">Private GLP-1 tracking for iPhone, iPad and Android with a local-first design.</p>
-            <p class="small">Estimated Exposure is a personal tracking estimate, not measured blood concentration and not medical advice.</p>
-          </div>
-          <div>
-            <p class="small footer-links"><a href="overview.html">Trust &amp; policy</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="terms.html">Legal</a> · <a href="press/">Press &amp; coverage</a></p>
-            <p class="small footer-links"><a href="data-rights.html">Data Rights</a> · <a href="medical-safety.html">Medical Safety</a> · <a href="methodology.html">Methodology</a></p>
-            <div class="store-links store-links-footer" data-store-links="footer"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=site_footer" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge play-black" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
+  
+<section class="end"><h2>Start with today’s dose.</h2><div class="store-links store-links-page" data-store-links="page"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=site_end" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div><div class="ridge" data-ridge data-top="0.55" data-low="0.86"><canvas aria-hidden="true"></canvas></div></section>
+</main>
+<footer class="foot">
+  <div><a class="logo" href="./" aria-label="OneGLP home"><img src="assets/oneglp/oneglp-logo-dark.svg" width="1330" height="366" alt="OneGLP"></a>
+  <div class="store-links store-links-footer" data-store-links="footer"><a class="app-store-badge store-badge" data-store="ios" href="https://apps.apple.com/app/id6761775005?ct=site_footer" aria-label="Download OneGLP on the App Store"><img src="assets/app-store-badge-black.svg" alt="Download on the App Store" width="150" height="50"></a><a class="play-store-badge store-badge" data-store="android" href="https://play.google.com/store/apps/details?id=com.sjgoodapps.glpzy" aria-label="Get OneGLP on Google Play"><span>Get it on</span><strong>Google Play</strong></a></div></div>
+  <nav aria-label="OneGLP"><b>OneGLP</b><a href="./">Home</a><a href="press/">Press</a><a href="glpzy-is-now-oneglp/">GLPzy is now OneGLP</a><a href="support.html">Support</a><a href="mailto:support@goodfive.co.uk">support@goodfive.co.uk</a></nav>
+  <nav aria-label="Privacy and legal"><b>Privacy and legal</b><a href="overview.html">Trust and policy</a><a href="privacy.html">Privacy policy</a><a href="data-rights.html">Data rights</a><a href="terms.html">Legal</a></nav>
+  <nav aria-label="Safety"><b>Safety</b><a href="medical-safety.html">Medical safety</a><a href="methodology.html">How estimates work</a></nav>
+  <div class="legal"><p>Estimated Exposure is a personal tracking estimate, not measured blood concentration and not medical advice. Do not use it to guide dosing. Always check with your clinician before making medical decisions.</p><p>Published by GOOD FIVE LTD, company number 17541355.</p></div>
+</footer>
 </body>
 </html>

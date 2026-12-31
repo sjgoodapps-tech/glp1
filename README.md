@@ -11,7 +11,8 @@ This folder contains the public GitHub Pages site for the current GLPzy app.
 - `data-rights.html` — privacy choices and data rights
 - `medical-safety.html` — medical disclaimer and safety boundary
 - `methodology.html` — methodology and limitations
-- `styles.css` — shared styles
+- `site.css` — styles for every page
+- `line.js` — the drawn weight line and the scrolling phone on the home page
 
 ## Notes
 - The site intentionally does not use the old screenshot contact sheet because that asset contained third-party branding.
